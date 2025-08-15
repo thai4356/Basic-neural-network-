@@ -5,6 +5,8 @@ import torch.nn.functional as F
 import torch.nn as nn
 from torch.optim import SGD
 
+input_doses = torch.linspace(start=0, end=1, steps=11)
+# cac tham so da duoc khoi tao va toi uu ( chua dung back propogation de toi uu)
 class BasicNN(nn.Module):
     def __init__(self):
         super().__init__()
@@ -39,7 +41,7 @@ model = BasicNN()
 output_val = model(input_doses)
 sns.set_theme(style='whitegrid')
 
-sns.lineplot(x = input_doses, y = output_val,color='red',linewidth=2)
+sns.lineplot(x = input_doses, y = output_val,color='red',linewidth=2.5)
 plt.ylabel('effectiveness')
 plt.xlabel('doses')
 plt.show()
